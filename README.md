@@ -22,6 +22,7 @@ DSH 客户端模型选择器插件：先按模型家族分组，组内同一模�
 - `dsh-model-crew` 会把同一份名单/滑条面板同时注册到内置的 `conversation.input.model.options` 与本插件的 `dsh-model-family-picker.options`；启用本插件时，面板显示在根菜单「模型 / 推理等级」两行之后（最下面），整行勾选、真实滑条、搜索、孤儿行、保存队列都有；切回内置选择器时使用原槽位。
 - 排序/显示同步：本插件在启用期间公开 `window.__dshModelFamilyPicker = { version: 1, orderGroups(groups) }`（禁用/卸载时在 effect 清理里删除）。`dsh-model-crew` 的面板用它获取家族分组、族内顺序与行显示名，因此勾选面板与「模型」选择界面完全同序；余额显示在每一行右侧（同一提供商重复）。内置选择器生效（API 不存在）时，面板回到按提供商分组。
 - 模型列表最下面新增「混合模型」家族；混合路由行与 trigger 都只显示「混合模型」（不带 ` - 混合模型` 后缀，也不显示 `混合模型/混合模型`）。
+- 在模型列表里点选「混合模型」后，菜单不再关闭，而是直接回到根菜单并显示 `dsh-model-crew` 的勾选面板；焦点留在输入框的模型按钮上，按 ↓/Tab 可进入面板。用户不用再重新打开菜单就能勾选模型和调推理等级（0.4.0）。
 - `moveFocus` / Tab 激活会包含插件行（`role="switch"`、`role="menuitem"`），因此面板里的行、搜索、重试可用键盘操作。
 - **已知限制**：内置 `agent-team` 入口与设置面板只注册在内置的 `conversation.input.model.options` / `.pane`，本插件当前不渲染它们。需要 Agent Team 时请暂时禁用本插件，或后续在本插件里补齐。其它依赖内置 options/pane 子槽位的插件同理，可注册到 `dsh-model-family-picker.options` / `.pane` 来获得兼容（或告诉我们补）。
 
