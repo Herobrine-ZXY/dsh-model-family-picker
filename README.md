@@ -6,6 +6,14 @@ DSH 客户端模型选择器插件：先按模型家族分组，组内同一模�
 
 插件通过 `conversation.input.model` 槽位以 priority -1 覆盖自带模型选择器，保留模型目录读取、模型选择和推理等级功能。
 
+## 与 dsh-model-crew 自适应路由（0.2.0）
+
+- 当 `dsh-model-crew` 启用自适应路由时，本插件把**同一官方型号**的多个提供商行合并为一行：列表里只显示型号名（不带 ` - 提供商`），trigger 也只用官方型号名；选中该行时按当前排好序的提供商顺序取第一个提供商，随后由 Host 在额度/余额不足等失败时自动切换。
+- 路由配置通过 `window.__dshModelCrewRoutingConfig`（`dsh-model-crew` 客户端的实时配置快照）读取，并在收到 `dsh-model-crew-routing-changed` 事件后重新渲染。未启用路由或未安装 `dsh-model-crew` 时，保持原有的按提供商显示与 `- 提供商` 后缀。
+- 合并后的行带 `routed`、`variantKey` 与 `providers` 字段；鼠标悬停提示会显示该型号的提供商尝试顺序。`choiceCarries` / `choiceForSelection` / `modelLabel` 都按型号匹配当前选择，因此旧会话里选的是同一型号的另一个提供商时，列表中仍会正确显示为已选中。
+- `window.__dshModelFamilyPicker.orderGroups(groups)`（供 `dsh-model-crew` 面板使用）现在同时应用隐藏模型过滤与型号合并：隐藏的提供商/模型不会出现在面板中，合并行的 `display` 为官方型号名，并附带 `providers`、`routed`、`variantKey`。
+- 命名与路由保持同一套规则：`officialModelName` / `variantKeyOfName` 与 `dsh-model-crew` 的 `routing.js` 及客户端镜像逐字一致（由 `dsh-model-crew` 的 family-picker-runtime 测试校验）。
+
 ## 与 dsh-model-crew（混合模型）兼容
 
 - 本插件覆盖 `conversation.input.model` 后，内置选择器的 `conversation.input.model.options` / `.pane` 子槽位仍归内置条目声明，覆盖者无法渲染（slots 的声明是排他的）。因此本插件声明自己的子槽位 `dsh-model-family-picker.options`（list）与 `dsh-model-family-picker.pane`（keyed），并在根菜单/详情页里渲染它们。

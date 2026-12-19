@@ -8,9 +8,9 @@
       "patch": "./cordis.patch.yml"
     }
   },
-  "description": "DSH model picker grouped by model family, sorted by capability tier, with official vendor display names and provider suffixes.",
+  "description": "DSH model picker grouped by model family, sorted by capability tier, with official vendor display names and provider suffixes. When dsh-model-crew's adaptive provider routing is enabled, provider duplicates of one model variant collapse into one model-type row (no provider choice) and the trigger shows only the variant name; the configured provider order decides which provider is selected.",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "files": [
     "index.js",
     "lib/client.js",
