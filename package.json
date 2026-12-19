@@ -1,0 +1,37 @@
+{
+  "dsh": {
+    "client": {
+      "immediately": true,
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "description": "DSH model picker grouped by model family, sorted by capability tier, with official vendor display names and provider suffixes.",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "name": "dsh-model-family-picker",
+  "private": true,
+  "exports": {
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    ".": "./index.js"
+  },
+  "main": "./index.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Herobrine-ZXY/dsh-model-family-picker.git"
+  },
+  "homepage": "https://github.com/Herobrine-ZXY/dsh-model-family-picker#readme",
+  "bugs": {
+    "url": "https://github.com/Herobrine-ZXY/dsh-model-family-picker/issues"
+  }
+}
