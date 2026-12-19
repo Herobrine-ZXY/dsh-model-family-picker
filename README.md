@@ -19,5 +19,6 @@ DSH 客户端模型选择器插件：先按模型家族分组，组内同一模�
 
 - 显示名以模型官方命名为准，按模型 id 归一化，同一个模型在所有提供商下同名：`gpt-6.3-astra` → `GPT-6.3 Astra`，`claude-fable-5-2` → `Claude Fable 5.2`，`deepseek-v4.1-flash` → `DeepSeek-V4.1-Flash`，`gemini-3.1-pro-preview` → `Gemini 3.1 Pro Preview`，`kimi-k3.1-pro-highspeed` → `Kimi K3.1 Pro Highspeed`，`minimax-m3` → `MiniMax-M3`，`qwen3-embedding:latest` → `Qwen3-Embedding`，`grok-4.7` → `Grok 4.7`。
 - 提供商后缀（`- DeepSeek 账号`、`- Cephalon`、`- Tokens Anywhere`、`- WorkBuddy` 等）保留，用来区分同一模型的不同路由；输入框触发标签同样使用官方名（如 `Tokens Anywhere · GPT/GPT-6.3 Astra`）。
-- 排序：家族依次为 DeepSeek、Claude、GPT、Gemini、MiniMax、GLM、Kimi、Qwen、Grok、其他、混合模型；族内按能力档位从高到低，再按版本号从新到旧，同版本按提供商优先级（DeepSeek 账号 → 官方 API → 知名平台 → Cephalon → 混合模型）。
+- 排序：已知家族按 DeepSeek、Claude、GPT、Gemini、MiniMax、GLM、Kimi、Qwen 排列，新家族自动按名称排在其后，最后是其他、混合模型；族内按能力档位从高到低，再按版本号从新到旧，同版本按提供商优先级（DeepSeek 账号 → 官方 API → 知名平台 → Cephalon → 混合模型）。未知品牌会从模型 id 自动提取并成为独立分组（如 `grok-*` → Grok、`llama-*` → Llama），无需为每个新厂商改代码。
 - 提供商原始名称中的附加标签（如 WorkBuddy 的 `×4.34` / `免费`、Tokens Anywhere 的 `(1214)`）不进入统一模型名；鼠标悬停在条目上可查看原始名称。
+- 没有版本号的 id（如 `deepseek-flash`）会从提供商展示名里取版本号，再套用同一套官方格式，不再针对某个具体版本写死显示名。
