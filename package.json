@@ -8,12 +8,13 @@
       "patch": "./cordis.patch.yml"
     }
   },
-  "description": "DSH model picker grouped by model family, sorted by capability tier, with official vendor display names and provider suffixes.",
+  "description": "Family-grouped DSH model picker with unified display names, per-row balances, and shared options for the mixed-model panel.",
   "type": "module",
   "version": "0.1.0",
   "files": [
     "index.js",
     "lib/client.js",
+    "locale/*.json",
     "cordis.patch.yml",
     "README.md"
   ],
@@ -21,6 +22,7 @@
   "private": true,
   "exports": {
     "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
     "./package.json": "./package.json",
     ".": "./index.js"
   },

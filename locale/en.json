@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model Family Picker",
+    "description": "Groups models by family such as DeepSeek, Claude, GPT, and Gemini, distinguishing providers of the same model with a provider suffix. Uses unified names and ordering and shows each provider's balance beside the model. The model dropdown and the mixed-model panel share names, ordering, visibility, and balance data. Replaces the built-in model picker; if a balance source is unavailable, only the balance is hidden."
+  }
+}
